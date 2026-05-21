@@ -1,0 +1,23 @@
+# docker compose build
+# docker compose up
+
+services:
+  my_server:
+    build: .
+    networks:
+      - my_network
+
+  nginx_proxy:
+    image: nginx:1.31.0
+    ports:
+      - "80:8080"
+    volumes:
+      - ./nginx/proxy.conf:/etc/nginx/nginx.conf
+    networks:
+      - my_network
+    depends_on:
+      - my_server
+
+networks:
+  my_network:
+    driver: bridge
